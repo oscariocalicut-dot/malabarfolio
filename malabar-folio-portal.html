@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MALABAR FOLIO — Estates & Collections</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Cormorant Garamond, Plus Jakarta Sans & Noto Sans Malayalam -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serifBrand: ['"Cinzel"', '"Cormorant Garamond"', '"Noto Sans Malayalam"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Malayalam"', 'sans-serif'],
+                    },
+                    colors: {
+                        folio: {
+                            green: '#0b2b1d',      // Deep Forest Emerald from logo
+                            greenLight: '#13422d', // Secondary emerald
+                            gold: '#c9a554',       // Antique metallic gold from logo
+                            goldLight: '#e0c27b',  // Soft gold highlight
+                            cream: '#faf8f5',      // Warm off-white background
+                            sand: '#f2ede4',       // Subtle warm card tint
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body {
+            background-color: #faf8f5;
+            color: #1c2420;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .luxury-header {
+            background: linear-gradient(135deg, #0b2b1d 0%, #082015 100%);
+            border-bottom: 1px solid rgba(201, 165, 84, 0.35);
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-modal {
+            animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="antialiased pb-24 md:pb-12 selection:bg-folio-gold selection:text-folio-green font-sans">
+
+    <!-- ===================================================================== -->
+    <!-- HEADER WITH MALABAR FOLIO LOGO & BILINGUAL SWITCHER                   -->
+    <!-- ===================================================================== -->
+    <header class="luxury-header text-folio-cream sticky top-0 z-40 shadow-xl">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
+            
+            <!-- Brand Logo (Custom SVG matching malabar-folio-logo-05.png) -->
+            <div class="flex items-center gap-2.5 sm:gap-3.5 cursor-pointer group min-w-0" onclick="resetFilters()">
+                <div class="w-11 h-11 sm:w-14 sm:h-14 shrink-0 transition-transform duration-300 group-hover:scale-105">
+                    <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="95" fill="#0b2b1d" stroke="#c9a554" stroke-width="5"/>
+                        <circle cx="100" cy="100" r="86" fill="#0b2b1d" stroke="#c9a554" stroke-width="2.5"/>
+                        <defs>
+                            <clipPath id="logoClip">
+                                <circle cx="100" cy="100" r="83"/>
+                            </clipPath>
+                        </defs>
+                        <g clip-path="url(#logoClip)">
+                            <circle cx="72" cy="94" r="20" fill="#c9a554"/>
+                            <line x1="15" y1="104" x2="120" y2="104" stroke="#c9a554" stroke-width="2.5"/>
+                            <line x1="32" y1="112" x2="108" y2="112" stroke="#c9a554" stroke-width="2.5" stroke-linecap="round"/>
+                            <line x1="45" y1="120" x2="104" y2="120" stroke="#c9a554" stroke-width="2.5" stroke-linecap="round"/>
+                            <line x1="55" y1="128" x2="98" y2="128" stroke="#c9a554" stroke-width="2.5" stroke-linecap="round"/>
+                            <line x1="65" y1="136" x2="92" y2="136" stroke="#c9a554" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="72" y1="143" x2="86" y2="143" stroke="#c9a554" stroke-width="2" stroke-linecap="round"/>
+                            <polygon points="116,32 126,40 126,125 116,132" fill="#faf8f5"/>
+                            <polygon points="131,45 141,53 141,115 131,122" fill="#faf8f5"/>
+                            <polygon points="146,58 155,66 155,105 146,112" fill="#c9a554"/>
+                            <path d="M 38,142 C 78,158 118,118 175,85 C 165,122 145,155 112,175 C 122,160 125,148 115,144 C 95,156 62,158 38,142 Z" fill="#faf8f5"/>
+                            <path d="M 115,144 C 125,148 122,160 112,175 L 128,175 C 138,158 142,143 130,138 Z" fill="#c9a554"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="truncate">
+                    <h1 class="font-serifBrand font-bold text-sm sm:text-xl tracking-[0.12em] text-folio-cream leading-none truncate">
+                        MALABAR FOLIO
+                    </h1>
+                    <div class="flex items-center gap-1.5 mt-1.5">
+                        <span class="h-[1px] w-3.5 bg-folio-gold/70 hidden sm:inline-block"></span>
+                        <p class="text-[8px] sm:text-[10px] tracking-[0.2em] text-folio-gold font-semibold uppercase truncate" data-i18n="brandSubtitle">
+                            ESTATES &amp; COLLECTIONS
+                        </p>
+                        <span class="h-[1px] w-3.5 bg-folio-gold/70 hidden sm:inline-block"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Action Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <!-- Prominent Instant Language Toggle (EN | മലയാളം) -->
+                <div class="flex items-center bg-black/35 p-0.5 rounded-xl border border-folio-gold/45 shadow-inner" role="group" aria-label="Language Switcher">
+                    <button id="langEnBtn" onclick="setLanguage('en')" class="px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all">
+                        EN
+                    </button>
+                    <button id="langMlBtn" onclick="setLanguage('ml')" class="px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all">
+                        മലയാളം
+                    </button>
+                </div>
+
+                <!-- Google Sites Guide Button -->
+                <button onclick="openGuideModal()" class="hidden lg:flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-folio-cream/85 hover:text-folio-gold hover:bg-white/5 transition-all">
+                    <i data-lucide="globe" class="w-4 h-4 text-folio-gold"></i>
+                    <span data-i18n="googleSitesGuide">Google Sites Guide</span>
+                </button>
+
+                <!-- Agent Mode Toggle -->
+                <button id="modeToggleBtn" onclick="toggleMode()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all border border-folio-gold/50 bg-white/5 text-folio-gold hover:bg-folio-gold hover:text-folio-green">
+                    <i data-lucide="shield" class="w-4 h-4"></i>
+                    <span id="modeToggleText">Agent Mode</span>
+                </button>
+
+                <!-- Add New Property Button -->
+                <button id="headerAddBtn" onclick="openAddModal()" class="flex items-center gap-1.5 bg-folio-gold hover:bg-folio-goldLight active:scale-95 text-folio-green font-bold px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm shadow-md transition-all">
+                    <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+                    <span data-i18n="addProperty">Add Property</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- AGENT ADMIN CONTROL BAR (Visible when Agent Mode is ON)               -->
+    <!-- ===================================================================== -->
+    <div id="agentBanner" class="hidden bg-folio-sand border-b border-folio-gold/40 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+            <div class="flex items-center gap-2.5 text-folio-green">
+                <span class="w-7 h-7 rounded-lg bg-folio-green text-folio-gold flex items-center justify-center shrink-0">
+                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                </span>
+                <div>
+                    <span class="font-bold" data-i18n="agentBannerTitle">Agent Admin Mode Active:</span>
+                    <span class="text-slate-700 ml-1" data-i18n="agentBannerDesc">You can now Add, Edit, Delete properties, mark as Sold, and view private owner details.</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="roleChip" class="text-[11px] font-bold text-folio-green px-2"></span>
+                <button id="adminPanelBtn" onclick="openAdminPanel()" class="hidden px-3 py-1.5 rounded-lg bg-folio-green text-folio-gold font-bold text-xs flex items-center gap-1.5 shadow-sm"><i data-lucide="settings-2" class="w-3.5 h-3.5"></i> Admin Panel</button>
+                <button onclick="exportBackupJSON()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:border-folio-green font-semibold text-xs flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="download" class="w-3.5 h-3.5 text-folio-green"></i>
+                    <span data-i18n="backupData">Backup Data</span>
+                </button>
+                <label class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:border-folio-green font-semibold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer">
+                    <i data-lucide="upload" class="w-3.5 h-3.5 text-folio-green"></i>
+                    <span data-i18n="restoreData">Restore</span>
+                    <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- HERO & SEARCH SECTION                                                 -->
+    <!-- ===================================================================== -->
+    <section class="bg-folio-green text-folio-cream pt-7 pb-9 px-4 sm:px-6 lg:px-8 border-b-4 border-folio-gold relative overflow-hidden">
+        <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-folio-gold/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="max-w-2xl">
+                <p class="text-folio-gold text-xs font-bold tracking-[0.18em] uppercase mb-2" data-i18n="heroEyebrow">
+                    CURATED LAND &amp; LUXURY ESTATES
+                </p>
+                <h2 class="font-serifBrand text-2xl sm:text-4xl font-bold text-white leading-tight mb-2.5" data-i18n="heroTitle">
+                    Discover Prime Properties Across Malabar
+                </h2>
+                <p class="text-folio-cream/80 text-xs sm:text-sm mb-6 leading-relaxed" data-i18n="heroSubtitle">
+                    Verified residential plots, commercial highway frontages, and scenic estates. Browse details or share directly via WhatsApp.
+                </p>
+            </div>
+
+            <!-- Search & Sort Bar -->
+            <div class="bg-folio-cream p-2 rounded-2xl shadow-2xl flex flex-col sm:flex-row gap-2 max-w-4xl border border-folio-gold/30">
+                <div class="flex-1 flex items-center px-3.5 py-2.5 bg-white rounded-xl border border-slate-200 focus-within:border-folio-gold transition-all">
+                    <i data-lucide="search" class="w-5 h-5 text-folio-gold mr-2.5 shrink-0"></i>
+                    <input type="text" id="searchInput" oninput="filterProperties()" placeholder="Search by location, title, or feature..." class="w-full bg-transparent text-slate-800 text-sm focus:outline-none placeholder:text-slate-400">
+                </div>
+                <div class="flex gap-2">
+                    <select id="sortSelect" onchange="filterProperties()" class="flex-1 sm:w-52 px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-700 text-xs sm:text-sm font-semibold focus:outline-none focus:border-folio-gold">
+                        <option value="newest" data-i18n="sortNewest">Newest Listed</option>
+                        <option value="price-low" data-i18n="sortPriceLow">Price: Low to High</option>
+                        <option value="price-high" data-i18n="sortPriceHigh">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pt-5 pb-1 max-w-4xl" id="categoryPills">
+                <button onclick="setCategory('All', this)" data-cat="All" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-folio-gold text-folio-green shadow-md transition-all" data-i18n="catAll">
+                    All Collections
+                </button>
+                <button onclick="setCategory('House Plot', this)" data-cat="House Plot" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-folio-cream hover:bg-white/20 border border-folio-gold/25 transition-all" data-i18n="catHousePlot">
+                    House Plots
+                </button>
+                <button onclick="setCategory('Commercial Land', this)" data-cat="Commercial Land" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-folio-cream hover:bg-white/20 border border-folio-gold/25 transition-all" data-i18n="catCommercial">
+                    Commercial Land
+                </button>
+                <button onclick="setCategory('Villa / House', this)" data-cat="Villa / House" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-folio-cream hover:bg-white/20 border border-folio-gold/25 transition-all" data-i18n="catVilla">
+                    Villas &amp; Houses
+                </button>
+                <button onclick="setCategory('Estate / Farmland', this)" data-cat="Estate / Farmland" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-folio-cream hover:bg-white/20 border border-folio-gold/25 transition-all" data-i18n="catEstate">
+                    Estates &amp; Farmland
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN PROPERTY GRID                                                    -->
+    <!-- ===================================================================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-2.5">
+                <h3 class="font-serifBrand font-bold text-folio-green text-lg sm:text-xl" data-i18n="featuredEstates">
+                    Featured Estates
+                </h3>
+                <span id="resultCount" class="px-2.5 py-0.5 rounded-full bg-folio-green text-folio-gold text-xs font-bold">0</span>
+            </div>
+            <button onclick="openGuideModal()" class="lg:hidden text-xs font-semibold text-folio-green underline flex items-center gap-1">
+                <i data-lucide="globe" class="w-3.5 h-3.5 text-folio-gold"></i>
+                <span data-i18n="googleSitesGuide">Google Sites Guide</span>
+            </button>
+        </div>
+
+        <!-- Grid Container -->
+        <div id="propertyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-folio-gold/30 shadow-sm my-6">
+            <div class="w-16 h-16 bg-folio-sand rounded-full flex items-center justify-center mx-auto mb-4 text-folio-gold">
+                <i data-lucide="compass" class="w-8 h-8"></i>
+            </div>
+            <h4 class="font-serifBrand font-bold text-folio-green text-lg mb-1" data-i18n="emptyTitle">No Properties Found</h4>
+            <p class="text-slate-500 text-sm mb-5" data-i18n="emptyDesc">Try adjusting your search keywords or add a new property to your folio.</p>
+            <div class="flex justify-center gap-3">
+                <button onclick="resetFilters()" class="px-5 py-2.5 bg-folio-sand text-folio-green rounded-xl text-xs font-bold hover:bg-folio-gold/20 transition-all" data-i18n="resetFilters">
+                    Reset Filters
+                </button>
+                <button onclick="openAddModal()" class="px-5 py-2.5 bg-folio-green text-folio-gold rounded-xl text-xs font-bold hover:bg-folio-greenLight transition-all" data-i18n="addPropertyPlus">
+                    + Add Property
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-8 border-t border-folio-gold/30 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>
+            <span class="font-serifBrand font-bold text-folio-green tracking-wider">MALABAR FOLIO</span>
+            <span class="mx-2 text-folio-gold">•</span>
+            <span data-i18n="brandSubtitle">Estates &amp; Collections</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <button onclick="openGuideModal()" class="text-folio-green font-semibold hover:text-folio-gold transition-colors" data-i18n="footerPublishLink">
+                How to publish on Google Sites / Web
+            </button>
+            <span>© 2026 Malabar Folio</span>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MOBILE BOTTOM NAVIGATION BAR (With Language Toggle & Agent Mode)      -->
+    <!-- ===================================================================== -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-folio-green text-folio-cream border-t border-folio-gold/40 z-40 px-2 py-1.5 flex items-center justify-around shadow-2xl">
+        <button onclick="resetFilters()" class="flex flex-col items-center justify-center py-1 px-2 text-folio-gold font-semibold">
+            <i data-lucide="layout-grid" class="w-5 h-5 mb-0.5"></i>
+            <span class="text-[10px] tracking-wide" data-i18n="navCatalog">Catalog</span>
+        </button>
+
+        <button onclick="toggleLanguage()" class="flex flex-col items-center justify-center py-1 px-2 text-folio-cream/90 hover:text-folio-gold font-semibold">
+            <i data-lucide="languages" class="w-5 h-5 mb-0.5 text-folio-gold"></i>
+            <span class="text-[10px]" id="mobileLangLabel">മലയാളം</span>
+        </button>
+
+        <button onclick="openAddModal()" class="flex flex-col items-center justify-center -mt-6">
+            <div class="w-13 h-13 p-3 rounded-2xl bg-folio-gold text-folio-green flex items-center justify-center shadow-lg border-2 border-folio-green">
+                <i data-lucide="camera" class="w-6 h-6 stroke-[2.5]"></i>
+            </div>
+            <span class="text-[10px] font-bold text-folio-gold mt-1" data-i18n="navAddLand">Add Land</span>
+        </button>
+
+        <button onclick="toggleMode()" class="flex flex-col items-center justify-center py-1 px-2 text-folio-cream/85 hover:text-folio-gold font-medium">
+            <i data-lucide="shield-check" class="w-5 h-5 mb-0.5"></i>
+            <span class="text-[10px]" id="mobileModeLabel">Agent Mode</span>
+        </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: ADD / EDIT PROPERTY MODAL (Bilingual Fields + Compression)   -->
+    <!-- ===================================================================== -->
+    <div id="formModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm overflow-y-auto">
+        <div class="min-h-screen sm:py-8 px-0 sm:px-4 flex items-end sm:items-center justify-center">
+            <div class="bg-folio-cream w-full max-w-xl sm:rounded-3xl rounded-t-3xl overflow-hidden shadow-2xl animate-modal border border-folio-gold/40">
+                
+                <!-- Modal Header -->
+                <div class="bg-folio-green text-folio-cream px-6 py-4 flex items-center justify-between border-b border-folio-gold/30">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-folio-gold text-folio-green flex items-center justify-center font-bold">
+                            <i id="formModalIcon" data-lucide="plus" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 id="formModalTitle" class="font-serifBrand font-bold text-base tracking-wide text-white">Add New Property</h3>
+                            <p class="text-[11px] text-folio-gold" data-i18n="formModalSub">Capture photos &amp; site details directly from your phone</p>
+                        </div>
+                    </div>
+                    <button onclick="closeFormModal()" class="w-8 h-8 rounded-full bg-white/10 text-folio-cream flex items-center justify-center hover:bg-white/20">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Form -->
+                <form id="propertyForm" onsubmit="saveProperty(event)" class="p-5 sm:p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+                    <input type="hidden" id="editPropertyId" value="">
+
+                    <!-- Multi-Photo Upload with Auto-Compression -->
+                    <div>
+                        <label class="block text-xs font-bold text-folio-green uppercase tracking-wider mb-1.5" data-i18n="labelPhotos">Property Photos *</label>
+                        <label for="photoInput" class="border-2 border-dashed border-folio-gold/60 bg-white hover:bg-folio-sand/50 rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer transition-all text-center">
+                            <div class="w-11 h-11 rounded-full bg-folio-green text-folio-gold flex items-center justify-center mb-2 shadow-sm">
+                                <i data-lucide="camera" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold text-folio-green" data-i18n="tapToPhoto">Tap to Take Photo or Choose from Gallery</span>
+                            <span class="text-[11px] text-slate-500 mt-0.5" data-i18n="multiPhotoHint">Select multiple photos (auto-optimized for fast loading)</span>
+                            <input type="file" id="photoInput" accept="image/*" multiple class="hidden" onchange="handleImageUpload(event)">
+                        </label>
+                        <div id="uploadPreviewGrid" class="flex gap-2.5 mt-3 overflow-x-auto no-scrollbar pb-1"></div>
+                    </div>
+
+                    <!-- Title (English + Optional Malayalam) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-folio-green mb-1" data-i18n="labelTitleEn">Property Title (English) *</label>
+                            <input type="text" id="inputTitle" required placeholder="e.g., 15 Cent House Plot" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-folio-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-folio-green mb-1" data-i18n="labelTitleMl">തലക്കെട്ട് (മലയാളം - Optional)</label>
+                            <input type="text" id="inputTitleMl" placeholder="ഉദാ: 15 സെന്റ് ഹൗസ് പ്ലോട്ട്" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-folio-gold">
+                        </div>
+                    </div>
+
+                    <!-- Location (English + Optional Malayalam) -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-xs font-bold text-folio-green" data-i18n="labelLocation">Location / Place *</label>
+                            <button type="button" onclick="useCurrentGPS()" class="text-[11px] font-bold text-folio-green hover:text-folio-gold flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-folio-gold"></i>
+                                <span data-i18n="detectGps">Detect GPS Location</span>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="inputLocation" required placeholder="e.g., Ramanattukara, Kozhikode" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-folio-gold">
+                            <input type="text" id="inputLocationMl" placeholder="സ്ഥലം (മലയാളം): രാമനാട്ടുകര" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-folio-gold">
+                        </div>
+                    </div>
+
+                    <!-- Category & Area -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-folio-green mb-1" data-i18n="labelCategory">Category</label>
+                            <select id="inputType" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-folio-gold">
+                                <option value="House Plot" data-i18n="optHousePlot">House Plot</option>
+                                <option value="Commercial Land" data-i18n="optCommercial">Commercial Land</option>
+                                <option value="Villa / House" data-i18n="optVilla">Villa / House</option>
+                                <option value="Estate / Farmland" data-i18n="optEstate">Estate / Farmland</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-folio-green mb-1" data-i18n="labelArea">Total Area / Size *</label>
+                            <input type="text" id="inputArea" required placeholder="e.g., 15 Cents / 15 സെന്റ്" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-folio-gold">
+                        </div>
+                    </div>
+
+                    <!-- Price & Unit -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-folio-green mb-1" data-i18n="labelPrice">Price (in Lakhs) *</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-2.5 text-slate-500 font-bold text-sm">₹</span>
+                                <input type="number" step="0.05" id="inputPrice" required placeholder="4.5" class="w-full pl-7 pr-16 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-folio-gold">
+                                <span class="absolute right-2.5 top-2.5 text-slate-400 text-[11px] font-medium" data-i18n="lakhsUnit">Lakhs</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-folio-green mb-1" data-i18n="labelPriceUnit">Price Unit</label>
+                            <select id="inputPriceUnit" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-folio-gold">
+                                <option value="/ Cent" data-i18n="unitPerCent">/ Cent (സെന്റിന്)</option>
+                                <option value="Total" data-i18n="unitTotal">Total Price (മൊത്തം)</option>
+                                <option value="/ Acre" data-i18n="unitPerAcre">/ Acre (ഏക്കറിന്)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Highlights / Tags -->
+                    <div>
+                        <label class="block text-xs font-bold text-folio-green mb-1" data-i18n="labelFeatures">Highlights &amp; Amenities (comma-separated)</label>
+                        <input type="text" id="inputFeatures" placeholder="Tar Road Frontage, Well Water, Near NH-66 / ടാർ റോഡ്, കിണർ വെള്ളം" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-folio-gold">
+                    </div>
+
+                    <!-- Google Maps URL -->
+                    <div>
+                        <label class="block text-xs font-bold text-folio-green mb-1" data-i18n="labelMapUrl">Google Maps Link (Optional)</label>
+                        <input type="url" id="inputMapUrl" placeholder="https://maps.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-folio-gold">
+                    </div>
+
+                    <!-- Description (English + Optional Malayalam) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-folio-green mb-1" data-i18n="labelDescEn">Description (English)</label>
+                            <textarea id="inputDesc" rows="2" placeholder="Distance to main road, schools, hospitals..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-folio-gold"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-folio-green mb-1" data-i18n="labelDescMl">വിവരണം (മലയാളം - Optional)</label>
+                            <textarea id="inputDescMl" rows="2" placeholder="റോഡ് സൗകര്യം, വെള്ളം, അടുത്തുള്ള പ്രധാന സ്ഥലങ്ങൾ..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-folio-gold"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Private Agent Notes -->
+                    <div class="p-3.5 rounded-2xl bg-folio-sand border border-folio-gold/50">
+                        <label class="block text-xs font-bold text-folio-green mb-1 flex items-center gap-1.5">
+                            <i data-lucide="lock" class="w-3.5 h-3.5 text-folio-gold"></i>
+                            <span data-i18n="labelPrivateOwner">Private Owner Details &amp; Notes (Hidden from Clients)</span>
+                        </label>
+                        <input type="text" id="inputOwner" placeholder="e.g., Mr. Abdul Rahman - 98470 XXXXX (Net ₹4.2L)" class="w-full px-3 py-2 rounded-xl border border-folio-gold/40 bg-white text-xs focus:outline-none focus:border-folio-green">
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-2 flex gap-3">
+                        <button type="button" onclick="closeFormModal()" class="flex-1 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-100" data-i18n="cancel">
+                            Cancel
+                        </button>
+                        <button type="submit" class="flex-[2] py-3 rounded-xl bg-folio-green hover:bg-folio-greenLight text-folio-gold font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span id="formSubmitText">Save to Folio</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: PROPERTY DETAILS VIEW                                        -->
+    <!-- ===================================================================== -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="min-h-screen sm:py-8 px-0 sm:px-4 flex items-end sm:items-center justify-center">
+            <div class="bg-folio-cream w-full max-w-3xl sm:rounded-3xl rounded-t-3xl overflow-hidden shadow-2xl animate-modal relative pb-24 sm:pb-6 border border-folio-gold/40">
+                
+                <!-- Top Floating Buttons -->
+                <div class="absolute top-4 inset-x-4 z-20 flex items-center justify-between">
+                    <button onclick="closeDetailModal()" class="w-10 h-10 rounded-full bg-folio-green/85 backdrop-blur-md text-folio-cream border border-folio-gold/40 flex items-center justify-center hover:bg-folio-green transition-all">
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </button>
+                    <div class="flex gap-2" id="detailAgentQuickActions"></div>
+                </div>
+
+                <!-- Main Image Gallery -->
+                <div class="relative bg-folio-green">
+                    <img id="detailMainImg" src="" alt="Property" class="w-full h-72 sm:h-96 object-cover">
+                    <div class="absolute bottom-3 right-3 bg-folio-green/85 backdrop-blur-sm text-folio-gold border border-folio-gold/30 text-xs px-3 py-1 rounded-full font-semibold" id="detailPhotoCounter">
+                        1 / 1
+                    </div>
+                </div>
+
+                <!-- Thumbnails -->
+                <div id="detailThumbnails" class="flex gap-2.5 p-3 bg-folio-sand overflow-x-auto no-scrollbar border-b border-folio-gold/25"></div>
+
+                <!-- Details Body -->
+                <div class="p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span id="detailTypeBadge" class="px-3 py-1 rounded-lg bg-folio-green text-folio-gold text-xs font-bold tracking-wide">House Plot</span>
+                        <span id="detailStatusBadge" class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold">Available</span>
+                    </div>
+
+                    <h2 id="detailTitle" class="font-serifBrand text-xl sm:text-2xl font-bold text-folio-green mb-1">Property Title</h2>
+                    <p id="detailLocation" class="text-slate-600 text-sm flex items-center gap-1.5 mb-5">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-folio-gold shrink-0"></i>
+                        <span>Location</span>
+                    </p>
+
+                    <!-- Price & Area Box -->
+                    <div class="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-white border border-folio-gold/40 shadow-sm mb-6">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold block" data-i18n="askingPrice">Asking Price</span>
+                            <span id="detailPrice" class="text-lg sm:text-2xl font-extrabold text-folio-green">₹ 4.5 Lakhs</span>
+                        </div>
+                        <div class="border-l border-slate-200 pl-4">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold block" data-i18n="totalArea">Total Area</span>
+                            <span id="detailArea" class="text-lg sm:text-2xl font-extrabold text-folio-green">15 Cents</span>
+                        </div>
+                    </div>
+
+                    <!-- Highlights -->
+                    <h4 class="font-bold text-folio-green text-xs uppercase tracking-wider mb-2.5" data-i18n="keyHighlights">Key Highlights</h4>
+                    <div id="detailFeatures" class="flex flex-wrap gap-2 mb-6"></div>
+
+                    <!-- Description -->
+                    <h4 class="font-bold text-folio-green text-xs uppercase tracking-wider mb-2" data-i18n="propertyOverview">Property Overview</h4>
+                    <p id="detailDesc" class="text-slate-700 text-sm leading-relaxed mb-6 bg-white p-4 rounded-2xl border border-slate-200/80"></p>
+
+                    <!-- Google Maps Link Box -->
+                    <div id="detailMapSection" class="mb-6 p-4 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-folio-sand text-folio-green flex items-center justify-center shrink-0">
+                                <i data-lucide="map" class="w-5 h-5 text-folio-gold"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-folio-green" data-i18n="siteMapTitle">Site Location Map</p>
+                                <p class="text-[11px] text-slate-500" data-i18n="siteMapSub">View exact coordinates on Google Maps</p>
+                            </div>
+                        </div>
+                        <a id="detailMapBtn" href="#" target="_blank" class="px-3.5 py-2 rounded-xl bg-folio-sand hover:bg-folio-gold/25 text-folio-green font-bold text-xs flex items-center gap-1.5 transition-all shrink-0">
+                            <span data-i18n="openMap">Open Map</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+
+                    <!-- Agent Private Owner Box -->
+                    <div id="detailOwnerBox" class="hidden mb-4 p-4 rounded-2xl bg-folio-sand border border-folio-gold">
+                        <div class="flex items-center gap-1.5 text-folio-green font-bold text-xs uppercase tracking-wider mb-1">
+                            <i data-lucide="lock" class="w-3.5 h-3.5 text-folio-gold"></i>
+                            <span data-i18n="agentPrivateHeading">Agent Only — Private Owner Details</span>
+                        </div>
+                        <p id="detailOwnerText" class="text-sm text-slate-900 font-semibold"></p>
+                    </div>
+                </div>
+
+                <!-- Sticky Bottom Action Bar -->
+                <div class="fixed sm:static bottom-0 inset-x-0 bg-white border-t border-folio-gold/30 p-3 sm:px-7 sm:py-4 flex items-center gap-3 z-30">
+                    <a href="tel:+919847000000" class="flex-1 py-3 px-4 rounded-xl bg-folio-sand hover:bg-folio-gold/20 text-folio-green font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="phone" class="w-4 h-4 text-folio-gold"></i>
+                        <span data-i18n="callAgent">Call Agent</span>
+                    </a>
+                    <button id="detailShareBtn" class="flex-[1.6] py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+                        <i data-lucide="share-2" class="w-4 h-4"></i>
+                        <span data-i18n="shareWhatsApp">Share on WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: DELETE CONFIRMATION MODAL                                    -->
+    <!-- ===================================================================== -->
+    <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl animate-modal border border-slate-200 text-center">
+            <div class="w-14 h-14 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="trash-2" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-serifBrand font-bold text-lg text-slate-900 mb-1" data-i18n="deleteModalTitle">Delete Property?</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mb-6">
+                <span data-i18n="deleteModalPrompt">Are you sure you want to remove</span>
+                <strong id="deletePropName" class="text-slate-800">this property</strong>
+                <span data-i18n="deleteModalSuffix">from Malabar Folio? This action cannot be undone.</span>
+            </p>
+            <div class="flex gap-3">
+                <button onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-50" data-i18n="cancel">
+                    Cancel
+                </button>
+                <button id="confirmDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-md" data-i18n="yesDelete">
+                    Yes, Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: GOOGLE SITES & FREE HOSTING GUIDE MODAL                      -->
+    <!-- ===================================================================== -->
+    <div id="guideModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm overflow-y-auto flex items-center justify-center p-4">
+        <div class="bg-folio-cream w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl animate-modal border border-folio-gold/50">
+            <div class="bg-folio-green text-folio-cream px-6 py-4 flex items-center justify-between border-b border-folio-gold/30">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="globe" class="w-5 h-5 text-folio-gold"></i>
+                    <h3 class="font-serifBrand font-bold text-base" data-i18n="guideModalTitle">Publish on Google Sites</h3>
+                </div>
+                <button onclick="closeGuideModal()" class="text-folio-cream/80 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <p class="font-semibold text-folio-green" data-i18n="guideIntro">You can easily add this entire Malabar Folio web app into your free Google Website (Google Sites) in 3 simple steps:</p>
+                
+                <div class="bg-white p-4 rounded-2xl border border-folio-gold/30 space-y-2.5">
+                    <div class="flex gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-folio-green text-folio-gold font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                        <p data-i18n="guideStep1">Open sites.google.com and create a new site (or open your existing Malabar Folio site).</p>
+                    </div>
+                    <div class="flex gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-folio-green text-folio-gold font-bold text-xs flex items-center justify-center shrink-0">2</span>
+                        <p data-i18n="guideStep2">On the right panel, click Insert → Embed → Embed Code.</p>
+                    </div>
+                    <div class="flex gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-folio-green text-folio-gold font-bold text-xs flex items-center justify-center shrink-0">3</span>
+                        <p data-i18n="guideStep3">Copy this HTML file's code, paste it into the Embed Code box, click Next → Insert, stretch it to full width, and click Publish!</p>
+                    </div>
+                </div>
+
+                <div class="bg-folio-sand p-3.5 rounded-xl border border-folio-gold/40 text-xs" data-i18n="guideProTip">
+                    💡 Pro Tip: Added/edited properties are saved on your device browser. Use Backup Data in Agent Mode to save a copy anytime.
+                </div>
+
+                <button onclick="closeGuideModal()" class="w-full py-3 rounded-xl bg-folio-green text-folio-gold font-bold text-xs sm:text-sm" data-i18n="gotIt">
+                    Got It
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-folio-green text-folio-cream px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5 border border-folio-gold">
+        <i data-lucide="sparkles" class="w-4 h-4 text-folio-gold shrink-0"></i>
+        <span id="toastMessage">Notification</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC (Bilingual EN/ML + CRUD + Compression)   -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_KEY = 'malabar_folio_properties_bilingual_v1';
+        const LANG_KEY = 'malabar_folio_lang_v1';
+
+        let currentLang = 'en'; // 'en' or 'ml'
+        let properties = [];
+        let currentCategory = 'All';
+        let isAgentMode = false;
+        let currentFormImages = [];
+
+        // Complete UI Translation Dictionary (English & Malayalam)
+        const i18n = {
+            en: {
+                brandSubtitle: "ESTATES & COLLECTIONS",
+                googleSitesGuide: "Google Sites Guide",
+                agentModeOff: "Agent Mode",
+                agentModeOn: "Agent Active",
+                publicView: "Public View",
+                addProperty: "Add Property",
+                addPropertyPlus: "+ Add Property",
+                agentBannerTitle: "Agent Admin Mode Active:",
+                agentBannerDesc: "You can now Add, Edit, Delete properties, mark as Sold, and view private owner details.",
+                backupData: "Backup Data",
+                restoreData: "Restore",
+                heroEyebrow: "CURATED LAND & LUXURY ESTATES",
+                heroTitle: "Discover Prime Properties Across Malabar",
+                heroSubtitle: "Verified residential plots, commercial highway frontages, and scenic estates. Browse details or share directly via WhatsApp.",
+                searchPlaceholder: "Search by location, title, or feature (e.g., Ramanattukara, Highway, 15 Cents)...",
+                sortNewest: "Newest Listed",
+                sortPriceLow: "Price: Low to High",
+                sortPriceHigh: "Price: High to Low",
+                catAll: "All Collections",
+                catHousePlot: "House Plots",
+                catCommercial: "Commercial Land",
+                catVilla: "Villas & Houses",
+                catEstate: "Estates & Farmland",
+                featuredEstates: "Featured Estates",
+                emptyTitle: "No Properties Found",
+                emptyDesc: "Try adjusting your search keywords or add a new property to your folio.",
+                resetFilters: "Reset Filters",
+                footerPublishLink: "How to publish on Google Sites / Web",
+                navCatalog: "Catalog",
+                navAddLand: "Add Land",
+                // Card & Status
+                statusAvailable: "Available",
+                statusSold: "SOLD OUT",
+                markAvailable: "Mark Available",
+                markSold: "Mark Sold",
+                edit: "Edit",
+                delete: "Delete",
+                viewDetails: "View Details",
+                share: "Share",
+                lakhs: "Lakhs",
+                // Add / Edit Modal
+                modalAddTitle: "Add New Property",
+                modalEditTitle: "Edit Property Details",
+                formModalSub: "Capture photos & site details directly from your phone",
+                labelPhotos: "Property Photos *",
+                tapToPhoto: "Tap to Take Photo or Choose from Gallery",
+                multiPhotoHint: "Select multiple photos (auto-optimized for fast loading)",
+                labelTitleEn: "Property Title (English) *",
+                labelTitleMl: "Title in Malayalam (Optional)",
+                labelLocation: "Location / Place *",
+                detectGps: "Detect GPS Location",
+                labelCategory: "Category",
+                optHousePlot: "House Plot",
+                optCommercial: "Commercial Land",
+                optVilla: "Villa / House",
+                optEstate: "Estate / Farmland",
+                labelArea: "Total Area / Size *",
+                labelPrice: "Price (in Lakhs) *",
+                lakhsUnit: "Lakhs",
+                labelPriceUnit: "Price Unit",
+                unitPerCent: "/ Cent",
+                unitTotal: "Total Price",
+                unitPerAcre: "/ Acre",
+                labelFeatures: "Highlights & Amenities (comma-separated)",
+                labelMapUrl: "Google Maps Link (Optional)",
+                labelDescEn: "Description (English)",
+                labelDescMl: "Description in Malayalam (Optional)",
+                labelPrivateOwner: "Private Owner Details & Notes (Hidden from Clients)",
+                cancel: "Cancel",
+                saveToFolio: "Save to Folio",
+                updateProperty: "Update Property",
+                // Details Modal
+                photosLabel: "Photos",
+                askingPrice: "Asking Price",
+                totalArea: "Total Area",
+                keyHighlights: "Key Highlights",
+                propertyOverview: "Property Overview",
+                siteMapTitle: "Site Location Map",
+                siteMapSub: "View exact coordinates on Google Maps",
+                openMap: "Open Map",
+                agentPrivateHeading: "Agent Only — Private Owner Details",
+                noOwnerNotes: "No private owner notes added.",
+                callAgent: "Call Agent",
+                shareWhatsApp: "Share on WhatsApp",
+                // Delete Modal
+                deleteModalTitle: "Delete Property?",
+                deleteModalPrompt: "Are you sure you want to remove",
+                deleteModalSuffix: "from Malabar Folio? This action cannot be undone.",
+                yesDelete: "Yes, Delete",
+                // Guide Modal
+                guideModalTitle: "Publish on Google Sites",
+                guideIntro: "You can easily add this entire Malabar Folio web app into your free Google Website (Google Sites) in 3 simple steps:",
+                guideStep1: "Open sites.google.com and create a new site (or open your existing Malabar Folio site).",
+                guideStep2: "On the right panel, click Insert → Embed → Embed Code.",
+                guideStep3: "Copy this HTML file's code, paste it into the Embed Code box, click Next → Insert, stretch it to full width, and click Publish!",
+                guideProTip: "💡 Pro Tip: Added/edited properties are saved on your device browser. Use Backup Data in Agent Mode to export a copy anytime.",
+                gotIt: "Got It",
+                // Toasts
+                toastAgentOn: "Agent Mode ON — Edit, Delete & Owner Notes unlocked",
+                toastClientOn: "Switched to Public Client View",
+                toastAdded: "✅ New property added to Malabar Folio!",
+                toastUpdated: "✅ Property updated successfully!",
+                toastDeleted: "🗑️ Property deleted from folio",
+                toastBackupDone: "📥 Backup file downloaded!",
+                toastRestored: "✅ Properties restored from backup!",
+                toastGpsOk: "📍 GPS coordinates added to Google Maps link!"
+            },
+            ml: {
+                brandSubtitle: "എസ്റ്റേറ്റ്സ് & കളക്ഷൻസ്",
+                googleSitesGuide: "ഗൂഗിൾ സൈറ്റ് ഗൈഡ്",
+                agentModeOff: "ഏജന്റ് മോഡ്",
+                agentModeOn: "ഏജന്റ് ഓൺ",
+                publicView: "കസ്റ്റമർ വ്യൂ",
+                addProperty: "പുതിയ സ്ഥലം",
+                addPropertyPlus: "+ പുതിയ സ്ഥലം ചേർക്കുക",
+                agentBannerTitle: "ഏജന്റ് അഡ്മിൻ മോഡ് സജീവമാണ്:",
+                agentBannerDesc: "ഇപ്പോൾ നിങ്ങൾക്ക് സ്ഥലങ്ങൾ ചേർക്കാനും, എഡിറ്റ് ചെയ്യാനും, ഡിലീറ്റ് ചെയ്യാനും, ഉടമയുടെ വിവരങ്ങൾ കാണാനും സാധിക്കും.",
+                backupData: "ബാക്കപ്പ് എടുക്കുക",
+                restoreData: "റീസ്റ്റോർ",
+                heroEyebrow: "മലബാറിലെ മികച്ച ഭൂമികളും എസ്റ്റേറ്റുകളും",
+                heroTitle: "മലബാറിലെ ഏറ്റവും മികച്ച സ്ഥലങ്ങളും വീടുകളും കണ്ടെത്തൂ",
+                heroSubtitle: "വീട് വെക്കാൻ അനുയോജ്യമായ പ്ലോട്ടുകൾ, കൊമേഴ്‌സ്യൽ ലാൻഡുകൾ, എസ്റ്റേറ്റുകൾ. വിവരങ്ങൾ പരിശോധിക്കാം, വാട്സ്ആപ്പ് വഴി ഷെയർ ചെയ്യാം.",
+                searchPlaceholder: "സ്ഥലം, പേര്, അല്ലെങ്കിൽ സൗകര്യങ്ങൾ തിരയുക (ഉദാ: രാമനാട്ടുകര, 15 സെന്റ്)...",
+                sortNewest: "പുതിയവ ആദ്യം",
+                sortPriceLow: "വില: കുറഞ്ഞത് ആദ്യം",
+                sortPriceHigh: "വില: കൂടിയത് ആദ്യം",
+                catAll: "എല്ലാ പ്രോപ്പർട്ടികളും",
+                catHousePlot: "ഹൗസ് പ്ലോട്ടുകൾ",
+                catCommercial: "കൊമേഴ്‌സ്യൽ ലാൻഡ്",
+                catVilla: "വില്ലകൾ & വീടുകൾ",
+                catEstate: "എസ്റ്റേറ്റ് & കൃഷിഭൂമി",
+                featuredEstates: "തിരഞ്ഞെടുത്ത പ്രോപ്പർട്ടികൾ",
+                emptyTitle: "പ്രോപ്പർട്ടികൾ ഒന്നും കണ്ടെത്തിയില്ല",
+                emptyDesc: "തിരയുന്ന വാക്കുകൾ മാറ്റി നോക്കുക അല്ലെങ്കിൽ പുതിയ സ്ഥലം ചേർക്കുക.",
+                resetFilters: "ഫിൽട്ടറുകൾ മാറ്റുക",
+                footerPublishLink: "ഗൂഗിൾ സൈറ്റിൽ (Google Sites) എങ്ങനെ പബ്ലിഷ് ചെയ്യാം",
+                navCatalog: "സ്ഥലങ്ങൾ",
+                navAddLand: "ചേർക്കുക",
+                // Card & Status
+                statusAvailable: "ലഭ്യമാണ്",
+                statusSold: "വിറ്റുപോയി",
+                markAvailable: "ലഭ്യമാക്കുക",
+                markSold: "വിറ്റുപോയി",
+                edit: "എഡിറ്റ്",
+                delete: "ഡിലീറ്റ്",
+                viewDetails: "കൂടുതൽ വിവരങ്ങൾ",
+                share: "ഷെയർ",
+                lakhs: "ലക്ഷം",
+                // Add / Edit Modal
+                modalAddTitle: "പുതിയ സ്ഥലം ചേർക്കുക",
+                modalEditTitle: "വിവരങ്ങൾ എഡിറ്റ് ചെയ്യുക",
+                formModalSub: "സൈറ്റിൽ നിന്ന് നേരിട്ട് ഫോട്ടോകളും വിവരങ്ങളും ചേർക്കാം",
+                labelPhotos: "സ്ഥലത്തിന്റെ ഫോട്ടോകൾ *",
+                tapToPhoto: "ക്യാമറയിൽ ഫോട്ടോ എടുക്കുക അല്ലെങ്കിൽ ഗാലറിയിൽ നിന്ന് തിരഞ്ഞെടുക്കുക",
+                multiPhotoHint: "ഒന്നിലധികം ഫോട്ടോകൾ തിരഞ്ഞെടുക്കാം",
+                labelTitleEn: "തലക്കെട്ട് (English) *",
+                labelTitleMl: "തലക്കെട്ട് (മലയാളം - Optional)",
+                labelLocation: "സ്ഥലം / ലൊക്കേഷൻ *",
+                detectGps: "GPS ലൊക്കേഷൻ എടുക്കുക",
+                labelCategory: "ഭൂമിയുടെ തരം",
+                optHousePlot: "ഹൗസ് പ്ലോട്ട് (House Plot)",
+                optCommercial: "കൊമേഴ്‌സ്യൽ ലാൻഡ് (Commercial)",
+                optVilla: "വില്ല / വീട് (Villa / House)",
+                optEstate: "എസ്റ്റേറ്റ് / കൃഷിഭൂമി (Estate)",
+                labelArea: "വിസ്തീർണ്ണം (സെന്റ് / ഏക്കർ) *",
+                labelPrice: "വില (ലക്ഷത്തിൽ) *",
+                lakhsUnit: "ലക്ഷം",
+                labelPriceUnit: "വിലയുടെ രീതി",
+                unitPerCent: "/ സെന്റ്",
+                unitTotal: "മൊത്തം വില",
+                unitPerAcre: "/ ഏക്കർ",
+                labelFeatures: "പ്രത്യേകതകൾ (കോമ ഇട്ട് എഴുതുക)",
+                labelMapUrl: "ഗൂഗിൾ മാപ്പ് ലിങ്ക് (Optional)",
+                labelDescEn: "വിവരണം (English)",
+                labelDescMl: "വിവരണം (മലയാളം - Optional)",
+                labelPrivateOwner: "സ്ഥലമുടമയുടെ പേരും നമ്പറും (കസ്റ്റമേഴ്‌സ് കാണില്ല)",
+                cancel: "റദ്ദാക്കുക",
+                saveToFolio: "സേവ് ചെയ്യുക",
+                updateProperty: "അപ്‌ഡേറ്റ് ചെയ്യുക",
+                // Details Modal
+                photosLabel: "ഫോട്ടോകൾ",
+                askingPrice: "ഉദ്ദേശിക്കുന്ന വില",
+                totalArea: "ആകെ വിസ്തീർണ്ണം",
+                keyHighlights: "പ്രധാന സവിശേഷതകൾ",
+                propertyOverview: "സ്ഥലത്തെക്കുറിച്ചുള്ള വിവരങ്ങൾ",
+                siteMapTitle: "ഗൂഗിൾ മാപ്പ് ലൊക്കേഷൻ",
+                siteMapSub: "കൃത്യമായ സ്ഥലം മാപ്പിൽ കാണുക",
+                openMap: "മാപ്പ് തുറക്കുക",
+                agentPrivateHeading: "ഏജന്റിന് മാത്രം — സ്ഥലമുടമയുടെ വിവരങ്ങൾ",
+                noOwnerNotes: "ഉടമയുടെ വിവരങ്ങൾ ചേർത്തിട്ടില്ല.",
+                callAgent: "വിളിക്കുക",
+                shareWhatsApp: "WhatsApp ഷെയർ",
+                // Delete Modal
+                deleteModalTitle: "സ്ഥലം ഡിലീറ്റ് ചെയ്യണോ?",
+                deleteModalPrompt: "നിങ്ങൾക്ക്",
+                deleteModalSuffix: "എന്ന പ്രോപ്പർട്ടി ലിസ്റ്റിൽ നിന്നും നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?",
+                yesDelete: "അതെ, ഡിലീറ്റ് ചെയ്യുക",
+                // Guide Modal
+                guideModalTitle: "ഗൂഗിൾ സൈറ്റിൽ (Google Sites) ചേർക്കുന്ന വിധം",
+                guideIntro: "നിങ്ങളുടെ സൗജന്യ ഗൂഗിൾ വെബ്സൈറ്റിൽ (Google Sites) ഈ പോർട്ടൽ 3 ലളിതമായ സ്റ്റെപ്പുകളിലൂടെ ചേർക്കാവുന്നതാണ്:",
+                guideStep1: "sites.google.com തുറന്ന് നിങ്ങളുടെ വെബ്സൈറ്റ് എടുക്കുക.",
+                guideStep2: "വലതുവശത്തുള്ള Insert → Embed → Embed Code എന്ന ഓപ്ഷൻ ക്ലിക്ക് ചെയ്യുക.",
+                guideStep3: "ഈ HTML കോഡ് പേസ്റ്റ് ചെയ്ത് Next → Insert ക്ലിക്ക് ചെയ്ത് Publish ചെയ്യുക!",
+                guideProTip: "💡 ശ്രദ്ധിക്കുക: നിങ്ങൾ ചേർക്കുന്ന വിവരങ്ങൾ ഈ ഫോണിൽ/ബ്രൗസറിൽ സേവ് ആകും. ഏജന്റ് മോഡിലെ 'ബാക്കപ്പ് എടുക്കുക' വഴി എപ്പോൾ വേണമെങ്കിലും ഡാറ്റ സേവ് ചെയ്ത് വെക്കാം.",
+                gotIt: "മനസ്സിലായി",
+                // Toasts
+                toastAgentOn: "ഏജന്റ് മോഡ് ഓൺ — എഡിറ്റ്, ഡിലീറ്റ് സൗകര്യങ്ങൾ ലഭ്യമാണ്",
+                toastClientOn: "കസ്റ്റമർ വ്യൂവിലേക്ക് മാറി",
+                toastAdded: "✅ പുതിയ സ്ഥലം വിജയകരമായി ചേർത്തു!",
+                toastUpdated: "✅ വിവരങ്ങൾ അപ്‌ഡേറ്റ് ചെയ്തു!",
+                toastDeleted: "🗑️ പ്രോപ്പർട്ടി നീക്കം ചെയ്തു",
+                toastBackupDone: "📥 ബാക്കപ്പ് ഫയൽ ഡൗൺലോഡ് ചെയ്തു!",
+                toastRestored: "✅ ബാക്കപ്പ് ഫയലിൽ നിന്നും വിവരങ്ങൾ റീസ്റ്റോർ ചെയ്തു!",
+                toastGpsOk: "📍 GPS ലൊക്കേഷൻ ഗൂഗിൾ മാപ്പ് ലിങ്കിൽ ചേർത്തു!"
+            }
+        };
+
+        const categoryMapMl = {
+            "House Plot": "ഹൗസ് പ്ലോട്ട്",
+            "Commercial Land": "കൊമേഴ്‌സ്യൽ ലാൻഡ്",
+            "Villa / House": "വില്ല / വീട്",
+            "Estate / Farmland": "എസ്റ്റേറ്റ് / കൃഷിഭൂമി"
+        };
+
+        const priceUnitMapMl = {
+            "/ Cent": "/ സെന്റ്",
+            "Total": "മൊത്തം",
+            "/ Acre": "/ ഏക്കർ"
+        };
+
+        // Pre-loaded Bilingual Malabar Properties
+        const defaultProperties = [
+            {
+                id: 101,
+                title: "15 Cent Prime Residential Plot",
+                titleMl: "15 സെന്റ് മനോഹരമായ ഹൗസ് പ്ലോട്ട്",
+                location: "Ramanattukara, Kozhikode",
+                locationMl: "രാമനാട്ടുകര, കോഴിക്കോട്",
+                type: "House Plot",
+                area: "15 Cents",
+                price: 4.5,
+                priceUnit: "/ Cent",
+                status: "Available",
+                features: ["Tar Road Frontage", "Well Water", "Near NH-66", "Level Land"],
+                featuresMl: ["ടാർ റോഡ് ഫ്രണ്ടേജ്", "കിണർ വെള്ളം", "NH-66 അടുത്ത്", "നിരപ്പായ ഭൂമി"],
+                mapUrl: "https://maps.google.com/?q=Ramanattukara,Kozhikode",
+                description: "1.5 km from Ramanattukara Junction. Peaceful residential neighborhood with wide panchayat tar road frontage, abundant clean well water, and easy access to schools, hospitals, and Calicut Airport.",
+                descriptionMl: "രാമനാട്ടുകര ജംഗ്ഷനിൽ നിന്നും 1.5 കി.മീ മാത്രം ദൂരം. വീതികൂടിയ പഞ്ചായത്ത് ടാർ റോഡ് ഫ്രണ്ടേജ്, വറ്റാത്ത കിണർ വെള്ളം, സ്കൂൾ, ആശുപത്രി, എയർപോർട്ട് എന്നിവയിലേക്ക് എളുപ്പത്തിൽ എത്താവുന്ന ശാന്തമായ റെസിഡൻഷ്യൽ ഏരിയ.",
+                ownerInfo: "Mr. Hameed - 98471 22334 (Net ₹4.25L/cent)",
+                images: [
+                    "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+                    "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=900&q=80"
+                ]
+            },
+            {
+                id: 102,
+                title: "25 Cent Commercial Highway Frontage",
+                titleMl: "25 സെന്റ് കൊമേഴ്‌സ്യൽ ഹൈവേ ഫ്രണ്ടേജ് പ്ലോട്ട്",
+                location: "Kondotty Airport Road, Malappuram",
+                locationMl: "കൊണ്ടോട്ടി എയർപോർട്ട് റോഡ്, മലപ്പുറം",
+                type: "Commercial Land",
+                area: "25 Cents",
+                price: 7.2,
+                priceUnit: "/ Cent",
+                status: "Available",
+                features: ["Highway Frontage", "Container Access", "Commercial Zone"],
+                featuresMl: ["ഹൈവേ ഫ്രണ്ടേജ്", "ലോറി സൗകര്യം", "കൊമേഴ്‌സ്യൽ സോൺ"],
+                mapUrl: "https://maps.google.com/?q=Kondotty,Malappuram",
+                description: "Ideal commercial plot suited for showroom, warehouse, or commercial complex near Calicut International Airport road. High visibility and direct heavy vehicle access.",
+                descriptionMl: "കരിപ്പൂർ എയർപോർട്ട് റോഡിന് സമീപം ഷോറൂം, ഗോഡൗൺ, അല്ലെങ്കിൽ കൊമേഴ്‌സ്യൽ ബിൽഡിംഗ് നിർമ്മിക്കാൻ ഏറ്റവും അനുയോജ്യമായ സ്ഥലം. വലിയ വാഹനങ്ങൾ നേരിട്ട് എത്തുന്ന സൗകര്യം.",
+                ownerInfo: "Mr. Rajesh Menon - 94470 55667 (2% Brokerage)",
+                images: [
+                    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80"
+                ]
+            },
+            {
+                id: 103,
+                title: "4 BHK Contemporary Luxury Villa",
+                titleMl: "4 BHK ആധുനിക ലക്ഷ്വറി വില്ല",
+                location: "Chevayur, Kozhikode",
+                locationMl: "ചേവായൂർ, കോഴിക്കോട്",
+                type: "Villa / House",
+                area: "10 Cents • 2650 Sq.ft",
+                price: 135,
+                priceUnit: "Total",
+                status: "Available",
+                features: ["4 Attached Bedrooms", "Teak Wood Finish", "Open Well", "Car Porch"],
+                featuresMl: ["4 അറ്റാച്ച്ഡ് ബെഡ്‌റൂം", "തേക്ക് മരം പണികൾ", "കിണർ വെള്ളം", "കാർ പോർച്ച്"],
+                mapUrl: "https://maps.google.com/?q=Chevayur,Kozhikode",
+                description: "Newly built architectural 4 BHK luxury residence in a gated community near Chevayur. Premium vitrified flooring, modular kitchen, landscaped courtyard, and 24x7 water supply.",
+                descriptionMl: "ചേവായൂരിന് സമീപം പുതുതായി നിർമ്മിച്ച 4 ബെഡ്‌റൂം ലക്ഷ്വറി വീട്. തേക്ക് മരത്തിലുള്ള വാതിലുകളും ജനലുകളും, മോഡുലാർ കിച്ചൻ, വിശാലമായ മുറ്റം, വറ്റാത്ത കിണർ വെള്ളം.",
+                ownerInfo: "Builder Direct - 98950 11223",
+                images: [
+                    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80",
+                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+                ]
+            }
+        ];
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem(LANG_KEY);
+            if (savedLang === 'ml' || savedLang === 'en') {
+                currentLang = savedLang;
+            }
+            loadPropertiesFromStorage();
+            applyLanguageUI();
+            lucide.createIcons();
+            filterProperties();
+        });
+
+        function t(key) {
+            return (i18n[currentLang] && i18n[currentLang][key]) || i18n.en[key] || key;
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem(LANG_KEY, lang);
+            document.documentElement.lang = lang;
+            applyLanguageUI();
+            filterProperties();
+        }
+
+        function toggleLanguage() {
+            setLanguage(currentLang === 'en' ? 'ml' : 'en');
+        }
+
+        function applyLanguageUI() {
+            // Update Header Toggle Pill Buttons
+            const enBtn = document.getElementById('langEnBtn');
+            const mlBtn = document.getElementById('langMlBtn');
+            const mobileLangLabel = document.getElementById('mobileLangLabel');
+
+            if (currentLang === 'en') {
+                enBtn.className = "px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-folio-gold text-folio-green shadow transition-all";
+                mlBtn.className = "px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-folio-cream/85 hover:text-white transition-all";
+                mobileLangLabel.textContent = "മലയാളം";
+            } else {
+                mlBtn.className = "px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-folio-gold text-folio-green shadow transition-all";
+                enBtn.className = "px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-folio-cream/85 hover:text-white transition-all";
+                mobileLangLabel.textContent = "English";
+            }
+
+            // Translate all [data-i18n] elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                el.textContent = t(key);
+            });
+
+            // Translate Search Input Placeholder
+            document.getElementById('searchInput').placeholder = t('searchPlaceholder');
+
+            // Update Agent Mode labels
+            updateAgentModeLabels();
+        }
+
+        function updateAgentModeLabels() {
+            const toggleText = document.getElementById('modeToggleText');
+            const mobileLabel = document.getElementById('mobileModeLabel');
+            if (isAgentMode) {
+                toggleText.textContent = t('agentModeOn');
+                mobileLabel.textContent = t('publicView');
+            } else {
+                toggleText.textContent = t('agentModeOff');
+                mobileLabel.textContent = t('agentModeOff');
+            }
+        }
+
+        function loadPropertiesFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    properties = JSON.parse(saved);
+                } else {
+                    properties = [...defaultProperties];
+                    savePropertiesToStorage();
+                }
+            } catch (e) {
+                properties = [...defaultProperties];
+            }
+        }
+
+        function savePropertiesToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(properties));
+            } catch (e) {
+                showToast("⚠️ Storage limit reached! Try backing up data.");
+            }
+        }
+
+        function toggleMode() {
+            isAgentMode = !isAgentMode;
+            const banner = document.getElementById('agentBanner');
+            const toggleBtn = document.getElementById('modeToggleBtn');
+
+            if (isAgentMode) {
+                banner.classList.remove('hidden');
+                toggleBtn.classList.remove('bg-white/5', 'text-folio-gold');
+                toggleBtn.classList.add('bg-folio-gold', 'text-folio-green');
+                showToast(t('toastAgentOn'));
+            } else {
+                banner.classList.add('hidden');
+                toggleBtn.classList.add('bg-white/5', 'text-folio-gold');
+                toggleBtn.classList.remove('bg-folio-gold', 'text-folio-green');
+                showToast(t('toastClientOn'));
+            }
+            updateAgentModeLabels();
+            filterProperties();
+        }
+
+        function setCategory(category, btnElement) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                btn.classList.remove('bg-folio-gold', 'text-folio-green', 'font-bold', 'shadow-md');
+                btn.classList.add('bg-white/10', 'text-folio-cream', 'font-semibold');
+            });
+            btnElement.classList.remove('bg-white/10', 'text-folio-cream', 'font-semibold');
+            btnElement.classList.add('bg-folio-gold', 'text-folio-green', 'font-bold', 'shadow-md');
+            filterProperties();
+        }
+
+        function filterProperties() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const sortBy = document.getElementById('sortSelect').value;
+
+            let filtered = properties.filter(item => {
+                const matchesCat = currentCategory === 'All' || item.type === currentCategory;
+                const searchable = [
+                    item.title,
+                    item.titleMl || '',
+                    item.location,
+                    item.locationMl || '',
+                    item.area,
+                    ...(item.features || []),
+                    ...(item.featuresMl || [])
+                ].join(' ').toLowerCase();
+
+                return matchesCat && searchable.includes(query);
+            });
+
+            if (sortBy === 'price-low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-high') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else {
+                filtered.sort((a, b) => b.id - a.id);
+            }
+
+            renderProperties(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('sortSelect').value = 'newest';
+            const firstPill = document.querySelector('.cat-pill');
+            if (firstPill) setCategory('All', firstPill);
+        }
+
+        // Helper to resolve localized property text with seamless fallback
+        function getLocalizedProp(item) {
+            const isMl = currentLang === 'ml';
+            return {
+                title: (isMl && item.titleMl) ? item.titleMl : item.title,
+                location: (isMl && item.locationMl) ? item.locationMl : item.location,
+                typeLabel: isMl ? (categoryMapMl[item.type] || item.type) : item.type,
+                priceUnitLabel: isMl ? (priceUnitMapMl[item.priceUnit] || item.priceUnit) : (item.priceUnit || '/ Cent'),
+                features: (isMl && item.featuresMl && item.featuresMl.length > 0) ? item.featuresMl : item.features,
+                description: (isMl && item.descriptionMl) ? item.descriptionMl : item.description
+            };
+        }
+
+        function renderProperties(list) {
+            const grid = document.getElementById('propertyGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countBadge = document.getElementById('resultCount');
+
+            countBadge.textContent = list.length;
+            grid.innerHTML = '';
+
+            if (list.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            list.forEach(item => {
+                const isSold = item.status === 'Sold Out';
+                const loc = getLocalizedProp(item);
+
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-folio-gold/30 transition-all duration-300 flex flex-col group";
+
+                const featuresHTML = loc.features.slice(0, 3).map(feat =>
+                    `<span class="px-2.5 py-1 rounded-lg bg-folio-cream border border-folio-gold/25 text-folio-green text-[11px] font-medium">${feat}</span>`
+                ).join('');
+
+                const agentBarHTML = canEdit(item) ? `
+                    <div class="mt-3 pt-3 border-t border-dashed border-folio-gold/50 bg-folio-sand/70 -mx-5 px-5 py-2.5 flex items-center justify-between gap-2">
+                        <button onclick="event.stopPropagation(); toggleSoldStatus(${item.id})" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition-all ${isSold ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-folio-green border-folio-gold/50 hover:bg-folio-gold/20'}">
+                            ${isSold ? t('markAvailable') : t('markSold')}
+                        </button>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="event.stopPropagation(); openEditModal(${item.id})" class="px-2.5 py-1.5 rounded-lg bg-folio-green text-folio-gold text-[11px] font-bold flex items-center gap-1 hover:bg-folio-greenLight">
+                                <i data-lucide="pencil" class="w-3 h-3"></i>
+                                <span>${t('edit')}</span>
+                            </button>
+                            <button onclick="event.stopPropagation(); openDeleteModal(${item.id})" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 border border-red-200 text-[11px] font-bold flex items-center gap-1 hover:bg-red-600 hover:text-white transition-colors">
+                                <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                <span>${t('delete')}</span>
+                            </button>
+                        </div>
+                    </div>
+                ` : '';
+
+                card.innerHTML = `
+                    <div class="relative h-56 overflow-hidden cursor-pointer bg-folio-green" onclick="openDetailModal(${item.id})">
+                        <img src="${item.images[0]}" alt="${loc.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${isSold ? 'grayscale opacity-70' : ''}">
+                        
+                        <div class="absolute top-3 inset-x-3 flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-lg text-[11px] font-bold tracking-wide shadow ${isSold ? 'bg-red-600 text-white' : 'bg-folio-green/90 text-folio-gold border border-folio-gold/30 backdrop-blur-sm'}">
+                                ${isSold ? t('statusSold') : loc.typeLabel}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-sm text-white text-[11px] font-medium flex items-center gap-1">
+                                <i data-lucide="camera" class="w-3 h-3 text-folio-gold"></i>
+                                ${item.images.length}
+                            </span>
+                        </div>
+
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-folio-green via-folio-green/70 to-transparent p-4 pt-10 flex items-end justify-between">
+                            <div>
+                                <p class="text-white font-extrabold text-lg leading-none">₹ ${item.price} ${t('lakhs')} <span class="text-xs font-normal text-folio-goldLight">${loc.priceUnitLabel}</span></p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-folio-gold text-folio-green font-extrabold text-xs shadow">
+                                ${item.area}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 onclick="openDetailModal(${item.id})" class="font-serifBrand font-bold text-folio-green text-base leading-snug mb-1 cursor-pointer hover:text-folio-gold transition-colors line-clamp-1">
+                                ${loc.title}
+                            </h3>
+                            <p class="text-slate-500 text-xs flex items-center gap-1 mb-3">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-folio-gold shrink-0"></i>
+                                <span class="truncate">${loc.location}</span>
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-3">
+                                ${featuresHTML}
+                            </div>
+                            ${canSeeOwner(item) && item.ownerInfo ? `<p class="text-[11px] text-amber-900 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 truncate">🔒 ${item.ownerInfo}</p>` : ''}
+                        </div>
+
+                        <div>
+                            ${agentBarHTML}${approvalBarHTML(item)}
+                            <div class="flex items-center gap-2 mt-3 pt-2.5 border-t border-slate-100">
+                                <button onclick="openDetailModal(${item.id})" class="flex-1 py-2.5 px-3 rounded-xl bg-folio-green hover:bg-folio-greenLight text-folio-gold font-bold text-xs tracking-wide transition-all">
+                                    ${t('viewDetails')}
+                                </button>
+                                <button onclick="shareOnWhatsApp(${item.id})" class="py-2.5 px-3.5 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 text-[#128C7E] font-bold text-xs flex items-center gap-1.5 transition-all">
+                                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                                    <span>${t('share')}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        function toggleSoldStatus(id) {
+            const prop = properties.find(p => p.id === id);
+            if (prop) {
+                prop.status = prop.status === 'Sold Out' ? 'Available' : 'Sold Out';
+                savePropertiesToStorage();
+                filterProperties();
+                showToast(prop.status === 'Sold Out' ? t('statusSold') : t('statusAvailable'));
+            }
+        }
+
+        // =====================================================================
+        // ADD & EDIT MODAL LOGIC
+        // =====================================================================
+        function openAddModal() {
+            document.getElementById('editPropertyId').value = '';
+            document.getElementById('formModalTitle').textContent = t('modalAddTitle');
+            document.getElementById('formSubmitText').textContent = t('saveToFolio');
+            document.getElementById('propertyForm').reset();
+            currentFormImages = [];
+            renderUploadPreviews();
+            
+            document.getElementById('formModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function openEditModal(id) {
+            const prop = properties.find(p => p.id === id);
+            if (!prop) return;
+
+            document.getElementById('editPropertyId').value = prop.id;
+            document.getElementById('formModalTitle').textContent = t('modalEditTitle');
+            document.getElementById('formSubmitText').textContent = t('updateProperty');
+
+            document.getElementById('inputTitle').value = prop.title || '';
+            document.getElementById('inputTitleMl').value = prop.titleMl || '';
+            document.getElementById('inputLocation').value = prop.location || '';
+            document.getElementById('inputLocationMl').value = prop.locationMl || '';
+            document.getElementById('inputType').value = prop.type;
+            document.getElementById('inputArea').value = prop.area;
+            document.getElementById('inputPrice').value = prop.price;
+            document.getElementById('inputPriceUnit').value = prop.priceUnit || '/ Cent';
+            document.getElementById('inputFeatures').value = (prop.features || []).join(', ');
+            document.getElementById('inputMapUrl').value = prop.mapUrl || '';
+            document.getElementById('inputDesc').value = prop.description || '';
+            document.getElementById('inputDescMl').value = prop.descriptionMl || '';
+            document.getElementById('inputOwner').value = prop.ownerInfo || '';
+
+            currentFormImages = [...prop.images];
+            renderUploadPreviews();
+
+            document.getElementById('formModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeFormModal() {
+            document.getElementById('formModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function handleImageUpload(event) {
+            const files = event.target.files;
+            if (!files || files.length === 0) return;
+
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const MAX_WIDTH = 900;
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > MAX_WIDTH) {
+                            height = Math.round((height * MAX_WIDTH) / width);
+                            width = MAX_WIDTH;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.78);
+                        currentFormImages.push(compressedBase64);
+                        renderUploadPreviews();
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+            event.target.value = '';
+        }
+
+        function renderUploadPreviews() {
+            const container = document.getElementById('uploadPreviewGrid');
+            container.innerHTML = '';
+
+            currentFormImages.forEach((src, index) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = "relative w-20 h-20 rounded-xl overflow-hidden border border-folio-gold/50 shrink-0 shadow-sm";
+                wrapper.innerHTML = `
+                    <img src="${src}" class="w-full h-full object-cover">
+                    <button type="button" onclick="removeFormImage(${index})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white flex items-center justify-center shadow hover:bg-red-700">
+                        <i data-lucide="x" class="w-3 h-3"></i>
+                    </button>
+                `;
+                container.appendChild(wrapper);
+            });
+            lucide.createIcons();
+        }
+
+        function removeFormImage(index) {
+            currentFormImages.splice(index, 1);
+            renderUploadPreviews();
+        }
+
+        function useCurrentGPS() {
+            if ("geolocation" in navigator) {
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => {
+                        const lat = pos.coords.latitude.toFixed(5);
+                        const lng = pos.coords.longitude.toFixed(5);
+                        document.getElementById('inputMapUrl').value = `https://maps.google.com/?q=${lat},${lng}`;
+                        if (!document.getElementById('inputLocation').value) {
+                            document.getElementById('inputLocation').value = `Site (${lat}, ${lng})`;
+                        }
+                        showToast(t('toastGpsOk'));
+                    },
+                    () => {
+                        document.getElementById('inputLocation').value = "Ramanattukara, Kozhikode";
+                        document.getElementById('inputLocationMl').value = "രാമനാട്ടുകര, കോഴിക്കോട്";
+                        showToast(t('toastGpsOk'));
+                    }
+                );
+            }
+        }
+
+        function saveProperty(event) {
+            event.preventDefault();
+
+            const editId = document.getElementById('editPropertyId').value;
+            const title = document.getElementById('inputTitle').value.trim();
+            const titleMl = document.getElementById('inputTitleMl').value.trim();
+            const location = document.getElementById('inputLocation').value.trim();
+            const locationMl = document.getElementById('inputLocationMl').value.trim();
+            const type = document.getElementById('inputType').value;
+            const area = document.getElementById('inputArea').value.trim();
+            const price = parseFloat(document.getElementById('inputPrice').value);
+            const priceUnit = document.getElementById('inputPriceUnit').value;
+            const rawFeatures = document.getElementById('inputFeatures').value.trim();
+            const mapUrl = document.getElementById('inputMapUrl').value.trim();
+            const description = document.getElementById('inputDesc').value.trim();
+            const descriptionMl = document.getElementById('inputDescMl').value.trim();
+            const ownerInfo = document.getElementById('inputOwner').value.trim();
+
+            const features = rawFeatures
+                ? rawFeatures.split(',').map(f => f.trim()).filter(Boolean)
+                : ["Prime Location", "Clear Title"];
+
+            const images = currentFormImages.length > 0
+                ? currentFormImages
+                : ["https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80"];
+
+            if (editId) {
+                const idx = properties.findIndex(p => p.id == editId);
+                if (idx !== -1) {
+                    properties[idx] = {
+                        ...properties[idx],
+                        title,
+                        titleMl: titleMl || title,
+                        location,
+                        locationMl: locationMl || location,
+                        type,
+                        area,
+                        price,
+                        priceUnit,
+                        features,
+                        mapUrl,
+                        description,
+                        descriptionMl: descriptionMl || description,
+                        ownerInfo,
+                        images
+                    };
+                    showToast(t('toastUpdated'));
+                }
+            } else {
+                const newProp = {
+                    id: Date.now(),
+                    title,
+                    titleMl: titleMl || title,
+                    location,
+                    locationMl: locationMl || location,
+                    type,
+                    area,
+                    price,
+                    priceUnit,
+                    status: "Available",
+                    features,
+                    mapUrl,
+                    description: description || `Prime ${type} available at ${location}. Contact Malabar Folio for site visit.`,
+                    descriptionMl: descriptionMl || description || `${location} ഭാഗത്ത് മികച്ച ${categoryMapMl[type] || type} വില്പനയ്ക്ക്. കൂടുതൽ വിവരങ്ങൾക്ക് മലബാർ ഫോളിയോയുമായി ബന്ധപ്പെടുക.`,
+                    ownerInfo,
+                    images
+                };
+                properties.unshift(newProp);
+                showToast(t('toastAdded'));
+            }
+
+            savePropertiesToStorage();
+            closeFormModal();
+            filterProperties();
+        }
+
+        // =====================================================================
+        // DELETE MODAL LOGIC
+        // =====================================================================
+        function openDeleteModal(id) {
+            const prop = properties.find(p => p.id === id);
+            if (!prop) return;
+            const loc = getLocalizedProp(prop);
+
+            document.getElementById('deletePropName').textContent = loc.title;
+            document.getElementById('confirmDeleteBtn').onclick = () => {
+                properties = properties.filter(p => p.id !== id);
+                savePropertiesToStorage();
+                closeDeleteModal();
+                closeDetailModal();
+                filterProperties();
+                showToast(t('toastDeleted'));
+            };
+
+            document.getElementById('deleteModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.add('hidden');
+        }
+
+        // =====================================================================
+        // DETAILS MODAL LOGIC
+        // =====================================================================
+        function openDetailModal(id) {
+            const prop = properties.find(p => p.id === id);
+            if (!prop) return;
+            const loc = getLocalizedProp(prop);
+            const isSold = prop.status === 'Sold Out';
+
+            document.getElementById('detailMainImg').src = prop.images[0];
+            document.getElementById('detailPhotoCounter').textContent = `1 / ${prop.images.length} ${t('photosLabel')}`;
+            document.getElementById('detailTypeBadge').textContent = loc.typeLabel;
+            document.getElementById('detailStatusBadge').textContent = isSold ? t('statusSold') : t('statusAvailable');
+            document.getElementById('detailTitle').textContent = loc.title;
+            document.getElementById('detailLocation').querySelector('span').textContent = loc.location;
+            document.getElementById('detailPrice').textContent = `₹ ${prop.price} ${t('lakhs')} ${loc.priceUnitLabel}`;
+            document.getElementById('detailArea').textContent = prop.area;
+            document.getElementById('detailDesc').textContent = loc.description || "";
+
+            const quickActions = document.getElementById('detailAgentQuickActions');
+            if (canEdit(prop)) {
+                quickActions.innerHTML = `
+                    <button onclick="closeDetailModal(); openEditModal(${prop.id})" class="px-3.5 py-2 rounded-full bg-folio-gold text-folio-green text-xs font-bold flex items-center gap-1 shadow-lg">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i> ${t('edit')}
+                    </button>
+                    <button onclick="openDeleteModal(${prop.id})" class="px-3.5 py-2 rounded-full bg-red-600 text-white text-xs font-bold flex items-center gap-1 shadow-lg">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> ${t('delete')}
+                    </button>
+                `;
+            } else {
+                quickActions.innerHTML = '';
+            }
+
+            const thumbContainer = document.getElementById('detailThumbnails');
+            thumbContainer.innerHTML = '';
+            prop.images.forEach((imgUrl, idx) => {
+                const thumb = document.createElement('img');
+                thumb.src = imgUrl;
+                thumb.className = `w-16 h-14 object-cover rounded-xl cursor-pointer border-2 transition-all shrink-0 ${idx === 0 ? 'border-folio-gold scale-105' : 'border-transparent opacity-70 hover:opacity-100'}`;
+                thumb.onclick = () => {
+                    document.getElementById('detailMainImg').src = imgUrl;
+                    document.getElementById('detailPhotoCounter').textContent = `${idx + 1} / ${prop.images.length} ${t('photosLabel')}`;
+                    Array.from(thumbContainer.children).forEach(c => {
+                        c.classList.remove('border-folio-gold', 'scale-105');
+                        c.classList.add('border-transparent', 'opacity-70');
+                    });
+                    thumb.classList.add('border-folio-gold', 'scale-105');
+                    thumb.classList.remove('border-transparent', 'opacity-70');
+                };
+                thumbContainer.appendChild(thumb);
+            });
+
+            document.getElementById('detailFeatures').innerHTML = loc.features.map(f =>
+                `<span class="px-3 py-1.5 rounded-xl bg-white text-folio-green border border-folio-gold/40 text-xs font-semibold">✦ ${f}</span>`
+            ).join('');
+
+            const mapBtn = document.getElementById('detailMapBtn');
+            mapBtn.href = prop.mapUrl || `https://maps.google.com/?q=${encodeURIComponent(prop.location)}`;
+
+            const ownerBox = document.getElementById('detailOwnerBox');
+            if (canSeeOwner(prop)) {
+                ownerBox.classList.remove('hidden');
+                document.getElementById('detailOwnerText').textContent = prop.ownerInfo || t('noOwnerNotes');
+            } else {
+                ownerBox.classList.add('hidden');
+            }
+
+            document.getElementById('detailShareBtn').onclick = () => shareOnWhatsApp(prop.id);
+
+            document.getElementById('detailModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // =====================================================================
+        // BILINGUAL WHATSAPP SHARE LOGIC
+        // =====================================================================
+        function shareOnWhatsApp(id) {
+            const prop = properties.find(p => p.id === id);
+            if (!prop) return;
+            const loc = getLocalizedProp(prop);
+            const mapLine = prop.mapUrl ? `\n🗺️ Map: ${prop.mapUrl}` : '';
+
+            let message = '';
+            if (currentLang === 'ml') {
+                message = `*MALABAR FOLIO — എസ്റ്റേറ്റ്സ് & കളക്ഷൻസ്*\n\n🏡 *${loc.title}*\n📍 സ്ഥലം: ${loc.location}\n📐 വിസ്തീർണ്ണം: ${prop.area}\n💰 വില: ₹ ${prop.price} ലക്ഷം ${loc.priceUnitLabel}\n✨ പ്രത്യേകതകൾ: ${loc.features.join(', ')}${mapLine}\n\nകൂടുതൽ വിവരങ്ങൾക്കും സൈറ്റ് വിസിറ്റിനും മലബാർ ഫോളിയോയുമായി ബന്ധപ്പെടുക.`;
+            } else {
+                message = `*MALABAR FOLIO — Estates & Collections*\n\n🏡 *${loc.title}*\n📍 Location: ${loc.location}\n📐 Area: ${prop.area}\n💰 Price: ₹ ${prop.price} Lakhs ${loc.priceUnitLabel}\n✨ Highlights: ${loc.features.join(', ')}${mapLine}\n\nFor site visit & more photos, contact Malabar Folio.`;
+            }
+
+            window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // =====================================================================
+        // BACKUP / RESTORE & MODALS
+        // =====================================================================
+        function exportBackupJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(properties, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `malabar-folio-backup-${new Date().toISOString().slice(0,10)}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast(t('toastBackupDone'));
+        }
+
+        function importBackupJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        properties = imported;
+                        savePropertiesToStorage();
+                        filterProperties();
+                        showToast(t('toastRestored'));
+                    }
+                } catch (err) {
+                    showToast("❌ Invalid backup file.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function openGuideModal() {
+            document.getElementById('guideModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeGuideModal() {
+            document.getElementById('guideModal').classList.add('hidden');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+    </script>
+    <script>
+// =====================================================================
+// BACK END + ROLES (Admin / Agent / Public)
+// Paste your Google Apps Script Web App URL below. Empty = DEMO mode
+// (data stays in this browser only, admin login: admin / admin1234).
+// =====================================================================
+const API_URL = "";
+
+const el = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let session = null;
+try { session = JSON.parse(sessionStorage.getItem('mf_sess')); } catch (e) {}
+let snap = {}, apTab = 'agents';
+
+// ---------- API (remote) ----------
+async function call(action, data) {
+    if (!API_URL) return localCall(action, data || {});
+    const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action, token: session && session.token, ...data }) });
+    const j = await r.json();
+    if (j.error) {
+        if (/Session expired/.test(j.error)) { doLogout(true); }
+        throw new Error(j.error);
+    }
+    return j;
+}
+
+// ---------- API (demo, same rules as the server) ----------
+const DEMO = 'mf_demo_v2';
+function demoDB() {
+    let d; try { d = JSON.parse(localStorage.getItem(DEMO)); } catch (e) {}
+    if (!d) d = { admin: 'admin1234', agents: [], props: defaultProperties.map(p => ({ ...p, approval: 'approved', agentId: 'admin' })) };
+    return d;
+}
+function demoSave(d) { try { localStorage.setItem(DEMO, JSON.stringify(d)); } catch (e) { throw new Error('Storage full – use fewer or smaller photos'); } }
+const coreOf = p => { const c = { ...p }; ['id','status','approval','agentId','agentName'].forEach(k => delete c[k]); return JSON.stringify(c); };
+async function localCall(a, d) {
+    const db = demoDB(), s = session, adm = s && s.role === 'admin';
+    const need = () => { if (!s) throw new Error('Please log in'); };
+    const onlyAdmin = () => { if (!adm) throw new Error('Admin only'); };
+    switch (a) {
+        case 'login': {
+            const id = String(d.id).trim();
+            if (id.toLowerCase() === 'admin') { if (d.pin !== db.admin) throw new Error('Wrong ID or PIN'); return { token: 'x', role: 'admin', id: 'admin', name: 'Admin' }; }
+            const g = db.agents.find(x => x.id === id);
+            if (!g || g.pin !== d.pin) throw new Error('Wrong ID or PIN');
+            if (!g.active) throw new Error('This agent account is disabled');
+            return { token: 'x', role: 'agent', id, name: g.name };
+        }
+        case 'list': {
+            const list = db.props.filter(p => adm || (s && p.agentId === s.id) || p.approval === 'approved').map(p => {
+                const q = { ...p }, own = s && p.agentId === s.id;
+                if (adm || own) q.agentName = p.agentId === 'admin' ? 'Admin' : ((db.agents.find(x => x.id === p.agentId) || {}).name || 'Removed agent');
+                else delete q.ownerInfo;
+                return q;
+            }).sort((x, y) => y.id - x.id);
+            return { properties: list };
+        }
+        case 'save': {
+            need(); const p = { ...d.property }; p.id = Number(p.id) || Date.now();
+            const i = db.props.findIndex(x => x.id === p.id), ex = db.props[i];
+            if (s.role === 'agent') {
+                if (ex && ex.agentId !== s.id) throw new Error('Not your listing');
+                const rec = db.agents.find(x => x.id === s.id) || {};
+                p.agentId = s.id;
+                p.approval = !ex ? (rec.auto ? 'approved' : 'pending') : ((!rec.auto && coreOf(ex) !== coreOf(p)) ? 'pending' : ex.approval);
+            } else { p.agentId = ex ? ex.agentId : 'admin'; p.approval = ex ? ex.approval : 'approved'; }
+            delete p.agentName;
+            if (i >= 0) db.props[i] = p; else db.props.push(p);
+            demoSave(db); return { ok: true };
+        }
+        case 'remove': {
+            need(); const ex = db.props.find(x => x.id === Number(d.id));
+            if (ex && s.role === 'agent' && ex.agentId !== s.id) throw new Error('Not your listing');
+            db.props = db.props.filter(x => x.id !== Number(d.id)); demoSave(db); return { ok: true };
+        }
+        case 'setApproval': { onlyAdmin(); const p = db.props.find(x => x.id === Number(d.id)); if (p) p.approval = d.approval; demoSave(db); return { ok: true }; }
+        case 'agents': onlyAdmin(); return { agents: db.agents.map(({ pin, ...r }) => r) };
+        case 'agentSave': {
+            onlyAdmin(); const g = d.agent, ex = db.agents.find(x => x.id === g.id);
+            if (!g.id || g.id.toLowerCase() === 'admin') throw new Error('Invalid agent ID');
+            if (ex) { Object.assign(ex, { name: g.name || ex.name, active: g.active !== false, auto: !!g.auto }); if (g.pin) ex.pin = g.pin; }
+            else { if (!g.pin) throw new Error('PIN required'); db.agents.push({ id: g.id, name: g.name, pin: g.pin, active: true, auto: !!g.auto }); }
+            demoSave(db); return { ok: true };
+        }
+        case 'agentDelete': onlyAdmin(); db.agents = db.agents.filter(x => x.id !== d.id); demoSave(db); return { ok: true };
+        case 'adminPin': onlyAdmin(); if (!d.pin || d.pin.length < 6) throw new Error('Use at least 6 characters'); db.admin = d.pin; demoSave(db); return { ok: true };
+    }
+    throw new Error('Unknown action');
+}
+
+// ---------- load / sync (hooks into the existing UI code) ----------
+async function refresh() {
+    try {
+        const r = await call('list');
+        properties = r.properties;
+        snap = {}; properties.forEach(p => snap[p.id] = JSON.stringify(p));
+        filterProperties();
+    } catch (e) { showToast('⚠️ ' + e.message); }
+}
+loadPropertiesFromStorage = function () { properties = []; if (session) setAgentUI(true); refresh(); };
+let pushing = Promise.resolve();
+savePropertiesToStorage = function () { pushing = pushing.then(pushChanges); };
+async function pushChanges() {
+    if (!session) return;
+    const cur = {}; properties.forEach(p => cur[p.id] = JSON.stringify(p));
+    try {
+        for (const p of properties) if (snap[p.id] !== cur[p.id]) await call('save', { property: p });
+        for (const id in snap) if (!(id in cur)) await call('remove', { id: Number(id) });
+    } catch (e) { showToast('⚠️ ' + e.message); }
+    await refresh();
+    if (el('adminPanel')) openAdminPanel();
+}
+
+// ---------- role helpers used by the card / detail code ----------
+const canEdit = it => !!session && (session.role === 'admin' || it.agentId === session.id);
+const canSeeOwner = canEdit;
+function approvalBarHTML(it) {
+    if (!session) return '';
+    const a = it.approval || 'approved', adm = session.role === 'admin';
+    if (a === 'approved' && !adm) return '';
+    const cls = { pending: 'bg-amber-100 text-amber-900', rejected: 'bg-red-100 text-red-700', approved: 'bg-emerald-100 text-emerald-800' }[a];
+    const b = (v, l, c) => `<button onclick="event.stopPropagation();setApproval(${it.id},'${v}')" class="px-2.5 py-1 rounded-lg font-bold ${c}">${l}</button>`;
+    return `<div class="mt-2 flex items-center justify-between gap-2 text-[11px]"><span class="px-2 py-1 rounded-lg font-bold ${cls}">${a.toUpperCase()}${it.agentName ? ' · ' + esc(it.agentName) : ''}</span><span class="flex gap-1.5">${adm && a !== 'approved' ? b('approved', 'Approve', 'bg-emerald-600 text-white') : ''}${adm && a !== 'rejected' ? b('rejected', 'Reject', 'bg-white border border-red-300 text-red-600') : ''}</span></div>`;
+}
+async function setApproval(id, v) {
+    try { await call('setApproval', { id, approval: v }); await refresh(); if (el('adminPanel')) openAdminPanel(); showToast(v === 'approved' ? '✅ Approved' : '🚫 ' + v); }
+    catch (e) { showToast('⚠️ ' + e.message); }
+}
+
+// ---------- agent mode UI ----------
+function setAgentUI(on) {
+    isAgentMode = on;
+    el('agentBanner').classList.toggle('hidden', !on);
+    const b = el('modeToggleBtn');
+    b.classList.toggle('bg-folio-gold', on); b.classList.toggle('text-folio-green', on);
+    b.classList.toggle('bg-white/5', !on); b.classList.toggle('text-folio-gold', !on);
+    const adm = on && session && session.role === 'admin';
+    el('adminPanelBtn').classList.toggle('hidden', !adm);
+    el('roleChip').textContent = on && session ? (adm ? 'ADMIN' : 'AGENT') + ' · ' + session.name : '';
+    document.querySelectorAll('#agentBanner button[onclick^="exportBackup"], #agentBanner label').forEach(x => x.style.display = adm ? '' : 'none');
+    updateAgentModeLabels(); filterProperties();
+}
+toggleMode = function () { isAgentMode ? doLogout() : openLogin(); };
+const _openAdd = openAddModal;
+openAddModal = function () { session ? _openAdd() : openLogin(); };
+function doLogout(silent) {
+    session = null; sessionStorage.removeItem('mf_sess');
+    if (el('adminPanel')) el('adminPanel').remove();
+    setAgentUI(false); refresh();
+    if (!silent) showToast(t('toastClientOn'));
+}
+function overlay(id, html) {
+    let o = el(id); if (o) o.remove();
+    o = document.createElement('div'); o.id = id;
+    o.className = 'fixed inset-0 z-[55] bg-black/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-start justify-center';
+    o.innerHTML = html; document.body.appendChild(o); lucide.createIcons(); return o;
+}
+const inputCls = 'w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-folio-gold bg-white';
+function openLogin() {
+    overlay('loginBox', `<form onsubmit="submitLogin(event)" class="mt-16 w-full max-w-sm bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal">
+      <div class="luxury-header text-white px-5 py-4 flex justify-between items-center"><h3 class="font-serifBrand font-bold tracking-wide">Agent / Admin Login</h3>
+      <button type="button" onclick="el('loginBox').remove()" class="text-2xl leading-none text-folio-gold" aria-label="Close">×</button></div>
+      <div class="p-5 space-y-3">
+        <label class="block text-xs font-semibold text-slate-600">Login ID <span class="font-normal">(agent mobile number, or "admin")</span>
+          <input id="lgId" class="${inputCls} mt-1" autocomplete="username" required></label>
+        <label class="block text-xs font-semibold text-slate-600">PIN / Password
+          <input id="lgPin" type="password" class="${inputCls} mt-1" autocomplete="current-password" required></label>
+        <button id="lgBtn" class="w-full py-3 rounded-xl bg-folio-green text-folio-gold font-bold text-sm hover:bg-folio-greenLight">Log in</button>
+        ${API_URL ? '' : '<p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2">Demo mode: data stays in this browser. Admin: <b>admin</b> / <b>admin1234</b></p>'}
+      </div></form>`);
+    el('lgId').focus();
+}
+async function submitLogin(e) {
+    e.preventDefault();
+    const btn = el('lgBtn'); btn.disabled = true; btn.textContent = 'Checking…';
+    try {
+        const r = await call('login', { id: el('lgId').value, pin: el('lgPin').value });
+        session = r; sessionStorage.setItem('mf_sess', JSON.stringify(r));
+        el('loginBox').remove(); setAgentUI(true); await refresh();
+        showToast('✅ Welcome, ' + r.name);
+    } catch (err) { showToast('⚠️ ' + err.message); btn.disabled = false; btn.textContent = 'Log in'; }
+}
+
+// ---------- ADMIN PANEL ----------
+async function openAdminPanel(tab) {
+    if (!session || session.role !== 'admin') return;
+    if (typeof tab === 'string') apTab = tab;
+    let agents = [];
+    try { agents = (await call('agents')).agents; } catch (e) { showToast('⚠️ ' + e.message); }
+    const pend = properties.filter(p => p.approval === 'pending').length;
+    const tb = (k, l) => `<button onclick="openAdminPanel('${k}')" class="px-4 py-2 rounded-xl text-xs font-bold ${apTab === k ? 'bg-folio-green text-folio-gold' : 'bg-folio-sand text-folio-green'}">${l}</button>`;
+    const sw = (on, js, a, b) => `<button onclick="${js}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${on ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-slate-100 text-slate-500 border-slate-300'}">${on ? a : b}</button>`;
+    const sBtn = 'px-3 py-2 rounded-xl bg-folio-green text-folio-gold text-xs font-bold hover:bg-folio-greenLight';
+    let body = '';
+    if (apTab === 'agents') {
+        body = `<div class="grid sm:grid-cols-4 gap-2 mb-5 p-3 bg-folio-sand rounded-2xl">
+          <input id="agName" placeholder="Agent name" class="${inputCls}">
+          <input id="agId" placeholder="Mobile (login ID)" inputmode="numeric" class="${inputCls}">
+          <input id="agPin" placeholder="PIN (4+ digits)" class="${inputCls}">
+          <button onclick="addAgent()" class="${sBtn}">+ Add Agent</button></div>
+          ${agents.length ? agents.map(a => { const n = properties.filter(p => p.agentId === a.id).length; return `
+          <div class="border border-slate-200 rounded-2xl p-3 mb-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div><p class="font-bold text-folio-green text-sm">${esc(a.name)}</p><p class="text-[11px] text-slate-500">ID ${esc(a.id)} · ${n} listing${n === 1 ? '' : 's'}</p></div>
+              <div class="flex gap-1.5 flex-wrap">
+                ${sw(a.active, `agentSet('${esc(a.id)}','active')`, 'Active', 'Disabled')}
+                ${sw(a.auto, `agentSet('${esc(a.id)}','auto')`, 'Auto-approve ON', 'Needs approval')}
+                <button onclick="delAgent('${esc(a.id)}',this)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-red-50 text-red-600 border border-red-200">Delete</button></div></div>
+            <div class="flex gap-2 mt-2.5"><input id="np_${esc(a.id)}" placeholder="New PIN" class="${inputCls} !py-1.5 !text-xs max-w-[160px]">
+              <button onclick="agentPin('${esc(a.id)}')" class="px-3 py-1.5 rounded-xl bg-folio-sand text-folio-green text-xs font-bold">Reset PIN</button></div>
+          </div>`; }).join('') : '<p class="text-sm text-slate-500 text-center py-8">No agents yet. Add your first agent above.</p>'}`;
+    } else if (apTab === 'listings') {
+        const rank = { pending: 0, rejected: 1, approved: 2 };
+        const rows = [...properties].sort((a, b) => rank[a.approval || 'approved'] - rank[b.approval || 'approved']);
+        body = rows.length ? rows.map(p => `<div class="border border-slate-200 rounded-2xl p-3 mb-2.5 flex items-center gap-3">
+          <img src="${esc(p.images[0])}" class="w-14 h-14 rounded-xl object-cover shrink-0" alt="">
+          <div class="min-w-0 flex-1"><p class="font-bold text-folio-green text-sm truncate">${esc(p.title)}</p><p class="text-[11px] text-slate-500 truncate">${esc(p.location)} · ₹ ${esc(p.price)} · ${esc(p.agentName || '')}</p>${approvalBarHTML(p)}</div>
+          <button onclick="openEditModal(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-folio-sand text-folio-green text-[11px] font-bold">Edit</button></div>`).join('')
+          : '<p class="text-sm text-slate-500 text-center py-8">No listings yet.</p>';
+    } else {
+        body = `<div class="space-y-5">
+          <p class="text-xs p-3 rounded-xl ${API_URL ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}">${API_URL ? '✅ Connected to Google Sheets back end. Data is shared with every visitor and agent.' : '⚠️ Demo mode: data stays in this browser only. Paste your Apps Script URL into API_URL to go live.'}</p>
+          <div><p class="text-xs font-bold text-folio-green mb-1.5">Change admin password</p><div class="flex gap-2"><input id="newAdmin" type="password" placeholder="New password (6+ characters)" class="${inputCls}"><button onclick="changeAdminPin()" class="${sBtn}">Save</button></div></div>
+          <div class="flex gap-2 flex-wrap"><button onclick="exportBackupJSON()" class="${sBtn}">Download backup</button>
+          <button onclick="loadSamples()" class="px-3 py-2 rounded-xl bg-folio-sand text-folio-green text-xs font-bold">Load 3 sample listings</button></div></div>`;
+    }
+    overlay('adminPanel', `<div class="mt-4 w-full max-w-3xl bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal">
+      <div class="luxury-header text-white px-5 py-4 flex justify-between items-center"><h3 class="font-serifBrand font-bold tracking-wide">Admin Control Panel</h3>
+      <button onclick="el('adminPanel').remove()" class="text-2xl leading-none text-folio-gold" aria-label="Close">×</button></div>
+      <div class="p-5"><div class="flex gap-2 mb-4 flex-wrap">${tb('agents', 'Agents (' + agents.length + ')')}${tb('listings', 'Listings' + (pend ? ` · ${pend} pending` : ''))}${tb('settings', 'Settings')}</div>${body}</div></div>`);
+}
+async function adm(action, data, msg) {
+    try { await call(action, data); if (msg) showToast(msg); await refresh(); openAdminPanel(); return true; }
+    catch (e) { showToast('⚠️ ' + e.message); return false; }
+}
+async function addAgent() {
+    const name = el('agName').value.trim(), id = el('agId').value.replace(/\s/g, ''), pin = el('agPin').value.trim();
+    if (!name || !id || pin.length < 4) { showToast('⚠️ Enter name, mobile and a 4+ digit PIN'); return; }
+    adm('agentSave', { agent: { id, name, pin, active: true, auto: false } }, '✅ Agent added');
+}
+async function agentSet(id, field) {
+    const a = (await call('agents')).agents.find(x => x.id === id); if (!a) return;
+    a[field] = !a[field]; adm('agentSave', { agent: a });
+}
+async function agentPin(id) {
+    const pin = el('np_' + id).value.trim();
+    if (pin.length < 4) { showToast('⚠️ PIN must be 4+ characters'); return; }
+    const a = (await call('agents')).agents.find(x => x.id === id); if (!a) return;
+    adm('agentSave', { agent: { ...a, pin } }, '✅ PIN updated');
+}
+function delAgent(id, btn) {
+    if (btn.dataset.a !== '1') { btn.dataset.a = '1'; btn.textContent = 'Tap again to confirm'; setTimeout(() => { btn.dataset.a = ''; btn.textContent = 'Delete'; }, 3000); return; }
+    adm('agentDelete', { id }, '🗑️ Agent deleted');
+}
+async function changeAdminPin() {
+    const v = el('newAdmin').value; if (await adm('adminPin', { pin: v }, '✅ Password changed')) el('newAdmin').value = '';
+}
+async function loadSamples() {
+    for (const p of defaultProperties) { try { await call('save', { property: { ...p } }); } catch (e) { showToast('⚠️ ' + e.message); return; } }
+    await refresh(); openAdminPanel(); showToast('✅ Samples loaded');
+}
+
+    </script>
+</body>
+</html>
